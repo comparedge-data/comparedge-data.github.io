@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComparEdge Data Lab — Open Software Market Data</title>
+  <meta name="description" content="Open-source software pricing benchmarks, market analysis, and data methodology. 331+ tools across 28 categories.">
+  <link rel="canonical" href="https://comparedge.com/methodology">
+  <meta property="og:title" content="ComparEdge Data Lab — Open Software Market Data">
+  <meta property="og:description" content="Open-source software pricing benchmarks and market analysis. 331+ tools, 28 categories.">
+  <meta property="og:url" content="https://comparedge-data.github.io">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@ComparEdge">
+  <style>
+    :root { --bg: #0a0a0a; --surface: #111; --border: #1e1e1e; --text: #e0e0e0; --dim: #666; --accent: #00e5ff; --green: #10b981; --blue: #3b82f6; --purple: #8b5cf6; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, system-ui, sans-serif; line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    
+    /* Header */
+    header { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    header .container { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 18px; font-weight: 700; color: white; display: flex; align-items: center; gap: 8px; }
+    .logo-badge { background: var(--accent); color: #000; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.05em; }
+    header nav a { color: var(--dim); font-size: 14px; margin-left: 24px; }
+    header nav a:hover { color: white; text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 80px 0 60px; text-align: center; border-bottom: 1px solid var(--border); }
+    .hero h1 { font-size: 42px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--dim); font-size: 18px; max-width: 600px; margin: 0 auto 32px; }
+    .stats { display: flex; justify-content: center; gap: 48px; margin-top: 40px; }
+    .stat { text-align: center; }
+    .stat-val { font-size: 32px; font-weight: 800; color: white; }
+    .stat-label { font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+    /* Cards */
+    .section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+    .section h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .section .subtitle { color: var(--dim); font-size: 14px; margin-bottom: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: border-color 0.2s; }
+    .card:hover { border-color: #333; }
+    .card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .card p { color: var(--dim); font-size: 13px; line-height: 1.6; }
+    .card .cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--accent); }
+
+    /* Data Schema */
+    .schema { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .schema-header { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--dim); font-family: monospace; }
+    .schema pre { padding: 20px; font-size: 13px; line-height: 1.7; overflow-x: auto; color: #9ca3af; }
+    .schema .key { color: var(--accent); }
+    .schema .str { color: var(--green); }
+    .schema .num { color: var(--purple); }
+    .schema .bool { color: #f59e0b; }
+
+    /* Table */
+    .benchmarks-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .benchmarks-table th { text-align: left; padding: 12px 16px; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--border); }
+    .benchmarks-table td { padding: 12px 16px; border-bottom: 1px solid #151515; }
+    .benchmarks-table tr:hover td { background: #0d0d0d; }
+    .badge { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
+    .badge-ai { color: var(--green); background: rgba(16,185,129,0.1); }
+    .badge-biz { color: var(--blue); background: rgba(59,130,246,0.1); }
+    .badge-crypto { color: #f59e0b; background: rgba(245,158,11,0.1); }
+
+    /* Footer */
+    footer { padding: 40px 0; text-align: center; }
+    footer p { color: var(--dim); font-size: 13px; }
+    footer a { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 28px; }
+      .stats { gap: 24px; }
+      .stat-val { font-size: 24px; }
+      header nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">ComparEdge <span class="logo-badge">DATA LAB</span></div>
+    <nav>
+      <a href="#datasets">Datasets</a>
+      <a href="#schema">Schema</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="https://comparedge.com/methodology">Methodology</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Open <span>Software Market Data</span></h1>
+    <p>Machine-readable pricing, ratings, and feature data for hundreds of software tools. Built for engineers, analysts, and researchers.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-val">331</div><div class="stat-label">Tools Tracked</div></div>
+      <div class="stat"><div class="stat-val">28</div><div class="stat-label">Categories</div></div>
+      <div class="stat"><div class="stat-val">2,266</div><div class="stat-label">Comparisons</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="datasets">
+  <div class="container">
+    <h2>Available Datasets</h2>
+    <p class="subtitle">Each platform offers a different slice of our data, optimized for its audience.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon" style="background:rgba(0,229,255,0.1)">📦</div>
+        <h3>GitHub — Structured Pricing Data</h3>
+        <p>142 top tools in JSON, organized by category. Ideal for building apps, integrations, or custom comparison tools.</p>
+        <a class="cta" href="https://github.com/comparedge/awesome-saas-comparison-data">View on GitHub →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(245,158,11,0.1)">📊</div>
+        <h3>Kaggle — Full Market Analysis</h3>
+        <p>331 tools in CSV with category benchmarks. Ready for EDA, Jupyter notebooks, and market modeling.</p>
+        <a class="cta" href="https://www.kaggle.com/datasets/comparedge/saas-ai-tools-market-2026">View on Kaggle →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(139,92,246,0.1)">🤗</div>
+        <h3>Hugging Face — AI Tools Dataset</h3>
+        <p>104 AI-specific tools in JSONL. Optimized for ML pipelines, recommendation systems, and NLP tasks.</p>
+        <a class="cta" href="https://huggingface.co/datasets/ComparEdge/ai-tools-pricing-2026">View on HF →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="schema">
+  <div class="container">
+    <h2>Data Schema</h2>
+    <p class="subtitle">Every product entry follows this consistent structure across all platforms.</p>
+    <div class="schema">
+      <div class="schema-header">product_entry.json</div>
+      <pre>{
+  <span class="key">"name"</span>: <span class="str">"Cursor"</span>,
+  <span class="key">"slug"</span>: <span class="str">"cursor"</span>,
+  <span class="key">"category"</span>: <span class="str">"ai-coding"</span>,
+  <span class="key">"website"</span>: <span class="str">"https://cursor.sh"</span>,
+  <span class="key">"free_plan"</span>: <span class="bool">true</span>,
+  <span class="key">"starting_price"</span>: <span class="num">0</span>,
+  <span class="key">"plans"</span>: [
+    { <span class="key">"name"</span>: <span class="str">"Hobby"</span>, <span class="key">"price"</span>: <span class="num">0</span>, <span class="key">"period"</span>: <span class="str">"mo"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Pro"</span>, <span class="key">"price"</span>: <span class="num">20</span>, <span class="key">"period"</span>: <span class="str">"mo"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Business"</span>, <span class="key">"price"</span>: <span class="num">40</span>, <span class="key">"period"</span>: <span class="str">"user/mo"</span> }
+  ],
+  <span class="key">"rating"</span>: <span class="num">4.7</span>,
+  <span class="key">"features_count"</span>: <span class="num">12</span>
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="benchmarks">
+  <div class="container">
+    <h2>Category Benchmarks (April 2026)</h2>
+    <p class="subtitle">Aggregated market statistics across all 28 tracked categories.</p>
+    <div style="overflow-x:auto">
+      <table class="benchmarks-table">
+        <thead><tr><th>Category</th><th>Vertical</th><th>Tools</th><th>Avg Rating</th><th>Free %</th><th>Explore</th></tr></thead>
+        <tbody>
+          <tr><td>Large Language Models</td><td><span class="badge badge-ai">AI</span></td><td>25</td><td>4.51</td><td>80%</td><td><a href="https://comparedge.com/best/llm">→ Live Data</a></td></tr>
+          <tr><td>Project Management</td><td><span class="badge badge-biz">Business</span></td><td>20</td><td>4.42</td><td>85%</td><td><a href="https://comparedge.com/best/project-management">→ Live Data</a></td></tr>
+          <tr><td>Cloud Hosting</td><td><span class="badge badge-biz">Business</span></td><td>21</td><td>4.35</td><td>62%</td><td><a href="https://comparedge.com/best/cloud-hosting">→ Live Data</a></td></tr>
+          <tr><td>Email Marketing</td><td><span class="badge badge-biz">Business</span></td><td>20</td><td>4.38</td><td>70%</td><td><a href="https://comparedge.com/best/email-marketing">→ Live Data</a></td></tr>
+          <tr><td>CRM Software</td><td><span class="badge badge-biz">Business</span></td><td>18</td><td>4.40</td><td>72%</td><td><a href="https://comparedge.com/best/crm">→ Live Data</a></td></tr>
+          <tr><td>AI Coding Tools</td><td><span class="badge badge-ai">AI</span></td><td>10</td><td>4.38</td><td>70%</td><td><a href="https://comparedge.com/best/ai-coding">→ Live Data</a></td></tr>
+          <tr><td>AI Image Generators</td><td><span class="badge badge-ai">AI</span></td><td>13</td><td>4.30</td><td>77%</td><td><a href="https://comparedge.com/best/ai-image">→ Live Data</a></td></tr>
+          <tr><td>Crypto Exchanges</td><td><span class="badge badge-crypto">Crypto</span></td><td>8</td><td>4.25</td><td>100%</td><td><a href="https://comparedge.com/best/crypto-exchanges">→ Live Data</a></td></tr>
+          <tr><td>Crypto Wallets</td><td><span class="badge badge-crypto">Crypto</span></td><td>11</td><td>4.18</td><td>91%</td><td><a href="https://comparedge.com/best/crypto-wallets">→ Live Data</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:20px;font-size:13px;color:var(--dim)">Showing 9 of 28 categories. <a href="https://comparedge.com/best">View all categories on ComparEdge →</a></p>
+  </div>
+</section>
+
+<section class="section" id="methodology">
+  <div class="container">
+    <h2>Data Collection Methodology</h2>
+    <p class="subtitle">How we ensure data quality and accuracy.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Source Verification</h3>
+        <p>All pricing data is collected directly from official product websites and verified against public pricing pages. No third-party estimates or guesses.</p>
+      </div>
+      <div class="card">
+        <h3>2. Independent Ratings</h3>
+        <p>Ratings reference user sentiment from leading public review platforms, weighted by recency and review volume. Our editorial team validates outliers.</p>
+      </div>
+      <div class="card">
+        <h3>3. Continuous Updates</h3>
+        <p>The live database at <a href="https://comparedge.com">comparedge.com</a> updates daily via automated pipelines. This open dataset is refreshed monthly from the live source.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p style="margin-bottom:12px">
+      Powered by <a href="https://comparedge.com"><strong>ComparEdge</strong></a> Data Engine
+    </p>
+    <p>
+      <a href="https://comparedge.com">Main Site</a> · 
+      <a href="https://blog.comparedge.com">Research Blog</a> · 
+      <a href="https://github.com/comparedge/awesome-saas-comparison-data">GitHub</a> · 
+      <a href="https://www.kaggle.com/datasets/comparedge/saas-ai-tools-market-2026">Kaggle</a> · 
+      <a href="https://huggingface.co/datasets/ComparEdge/ai-tools-pricing-2026">Hugging Face</a>
+    </p>
+    <p style="margin-top:16px;font-size:11px">Data licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Last updated April 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
