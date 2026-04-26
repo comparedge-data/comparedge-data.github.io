@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Data Collection Methodology — ComparEdge Data Lab</title>
+<meta name="description" content="How ComparEdge collects, verifies, and maintains software pricing and rating data across 331+ tools and 28 categories.">
+<link rel="canonical" href="https://comparedge.com/methodology">
+<meta property="og:title" content="Data Collection Methodology — ComparEdge Data Lab">
+<meta property="og:description" content="How ComparEdge collects, verifies, and maintains software pricing and rating data across 331+ tools and 28 categories.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@ComparEdge">
+<style>
+:root{--bg:#0a0a0a;--s:#111;--b:#1e1e1e;--t:#e0e0e0;--d:#666;--a:#00e5ff;--g:#10b981;--bl:#3b82f6;--p:#8b5cf6}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--t);font-family:Inter,-apple-system,system-ui,sans-serif;line-height:1.7}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+.c{max-width:800px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--b);padding:14px 0}header .c{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:16px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.badge{background:var(--a);color:#000;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px}
+nav a{color:var(--d);font-size:13px;margin-left:20px}nav a:hover{color:#fff;text-decoration:none}
+article{padding:60px 0}h1{font-size:36px;font-weight:900;letter-spacing:-.02em;margin-bottom:12px;line-height:1.2}
+.meta{color:var(--d);font-size:13px;margin-bottom:32px;display:flex;gap:16px;flex-wrap:wrap}
+h2{font-size:22px;font-weight:800;margin:40px 0 16px;color:#fff}h3{font-size:17px;font-weight:700;margin:28px 0 12px}
+p{margin-bottom:16px;color:#bbb;font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:24px 0}
+.tbl th{text-align:left;padding:10px 14px;color:var(--d);font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--b)}
+.tbl td{padding:10px 14px;border-bottom:1px solid #151515}.tbl tr:hover td{background:#0d0d0d}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--a);color:#000;font-weight:700;font-size:14px;padding:10px 24px;border-radius:8px;margin:16px 0;text-decoration:none}
+.cta:hover{opacity:.9;text-decoration:none}
+.tag{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;display:inline-block;margin-right:6px}
+.tag-ai{color:var(--g);background:rgba(16,185,129,.1)}.tag-biz{color:var(--bl);background:rgba(59,130,246,.1)}.tag-crypto{color:#f59e0b;background:rgba(245,158,11,.1)}
+ul{margin:12px 0 20px 24px}li{margin-bottom:8px;color:#bbb;font-size:14px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:20px;transition:border-color .2s}
+.card:hover{border-color:#333}
+footer{border-top:1px solid var(--b);padding:32px 0;text-align:center}footer p{color:var(--d);font-size:12px}
+@media(max-width:640px){h1{font-size:26px}nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="c">
+<a href="/" class="logo">ComparEdge <span class="badge">DATA LAB</span></a>
+<nav><a href="/">Home</a><a href="/blog/">Research</a><a href="/methodology/">Methodology</a><a href="https://comparedge.com">Main Site ↗</a></nav>
+</div></header><article><div class="c">
+<h1>Data Collection Methodology</h1>
+<p>Transparency is core to our mission. Here's exactly how we collect, verify, and maintain the data that powers <a href="https://comparedge.com">ComparEdge</a> and this open data initiative.</p>
+
+<h2>1. Source Selection</h2>
+<p>We track <strong>331+ software tools</strong> across 28 categories. Tools are included based on:</p>
+<ul>
+<li>Market presence (1,000+ users or significant industry recognition)</li>
+<li>Public pricing page availability</li>
+<li>Active development and maintenance</li>
+</ul>
+
+<h2>2. Data Collection</h2>
+<p>Pricing data is collected directly from official product websites. We do not use third-party estimates or affiliate-provided data. Our automated pipeline checks for pricing page changes daily, with manual verification for flagged discrepancies.</p>
+
+<h2>3. Rating Methodology</h2>
+<p>Our independent editorial ratings reference user sentiment from leading public review platforms, weighted by:</p>
+<ul>
+<li><strong>Recency</strong> — recent reviews carry more weight</li>
+<li><strong>Volume</strong> — larger sample sizes increase confidence</li>
+<li><strong>Consistency</strong> — ratings stable across platforms are prioritized</li>
+</ul>
+<p>Our editorial team validates outliers and investigates suspicious review patterns.</p>
+
+<h2>4. Update Frequency</h2>
+<ul>
+<li><strong>Live database</strong> (<a href="https://comparedge.com">comparedge.com</a>): Updated daily via automated pipeline</li>
+<li><strong>Open datasets</strong> (GitHub, Kaggle, HuggingFace): Refreshed monthly</li>
+<li><strong>Category benchmarks</strong>: Recalculated with each data refresh</li>
+</ul>
+
+<h2>5. Data Quality Controls</h2>
+<ul>
+<li>No fabricated or estimated data — if we can't verify it, we don't include it</li>
+<li>Automated consistency checks flag pricing anomalies</li>
+<li>Community reports via <a href="https://github.com/comparedge/awesome-saas-comparison-data/issues">GitHub Issues</a></li>
+</ul>
+
+<h2>Access the Data</h2>
+<div class="card-grid">
+<div class="card"><h3>GitHub</h3><p style="color:var(--d)">JSON by category</p><p><a href="https://github.com/comparedge/awesome-saas-comparison-data">Repository →</a></p></div>
+<div class="card"><h3>Kaggle</h3><p style="color:var(--d)">CSV + notebook</p><p><a href="https://www.kaggle.com/datasets/comparedge/saas-ai-tools-market-2026">Dataset →</a></p></div>
+<div class="card"><h3>Hugging Face</h3><p style="color:var(--d)">JSONL for ML</p><p><a href="https://huggingface.co/datasets/ComparEdge/ai-tools-pricing-2026">Dataset →</a></p></div>
+</div>
+</div></article><footer><div class="c">
+<p style="margin-bottom:8px">Powered by <a href="https://comparedge.com"><strong>ComparEdge</strong></a> · <a href="https://github.com/comparedge/awesome-saas-comparison-data">GitHub</a> · <a href="https://www.kaggle.com/datasets/comparedge/saas-ai-tools-market-2026">Kaggle</a> · <a href="https://huggingface.co/datasets/ComparEdge/ai-tools-pricing-2026">Hugging Face</a></p>
+<p>Data licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Updated April 2026</p>
+</div></footer></body></html>
