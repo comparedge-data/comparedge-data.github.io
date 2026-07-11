@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#ffffff"/>
+<rect width="1200" height="630" fill="none"/>
+<rect x="0" y="0" width="1200" height="10" fill="#0f766e"/>
+<g transform="translate(90,150)">
+<rect width="52" height="52" rx="12" fill="#0f766e"/>
+<path d="M12 40V20M24 40V12M36 40V24M44 40H9" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+<text x="162" y="188" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#161b22">ComparEdge open dataset</text>
+<text x="90" y="330" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#161b22">Verified SaaS and AI</text>
+<text x="90" y="405" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#161b22">pricing, free to use</text>
+<text x="90" y="480" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#5c6470">494 products &#183; 44 categories &#183; dated prices &#183; CC BY 4.0</text>
+</svg>

@@ -1,264 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ComparEdge Data Lab — Open Software Market Data</title>
-  <meta name="description" content="Open-source software pricing benchmarks, market analysis, and data methodology. 331+ tools across 28 categories.">
-  <link rel="canonical" href="https://comparedge.com/methodology">
-  <meta property="og:title" content="ComparEdge Data Lab — Open Software Market Data">
-  <meta property="og:description" content="Open-source software pricing benchmarks and market analysis. 331+ tools, 28 categories.">
-  <meta property="og:url" content="https://comparedge-data.github.io">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:site" content="@ComparEdge">
-  <style>
-    :root { --bg: #0a0a0a; --surface: #111; --border: #1e1e1e; --text: #e0e0e0; --dim: #666; --accent: #00e5ff; --green: #10b981; --blue: #3b82f6; --purple: #8b5cf6; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, system-ui, sans-serif; line-height: 1.6; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    
-    /* Header */
-    header { border-bottom: 1px solid var(--border); padding: 16px 0; }
-    header .container { display: flex; align-items: center; justify-content: space-between; }
-    .logo { font-size: 18px; font-weight: 700; color: white; display: flex; align-items: center; gap: 8px; }
-    .logo-badge { background: var(--accent); color: #000; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.05em; }
-    header nav a { color: var(--dim); font-size: 14px; margin-left: 24px; }
-    header nav a:hover { color: white; text-decoration: none; }
-
-    /* Hero */
-    .hero { padding: 80px 0 60px; text-align: center; border-bottom: 1px solid var(--border); }
-    .hero h1 { font-size: 42px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--dim); font-size: 18px; max-width: 600px; margin: 0 auto 32px; }
-    .stats { display: flex; justify-content: center; gap: 48px; margin-top: 40px; }
-    .stat { text-align: center; }
-    .stat-val { font-size: 32px; font-weight: 800; color: white; }
-    .stat-label { font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
-
-    /* Cards */
-    .section { padding: 60px 0; border-bottom: 1px solid var(--border); }
-    .section h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
-    .section .subtitle { color: var(--dim); font-size: 14px; margin-bottom: 32px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: border-color 0.2s; }
-    .card:hover { border-color: #333; }
-    .card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
-    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .card p { color: var(--dim); font-size: 13px; line-height: 1.6; }
-    .card .cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--accent); }
-
-    /* Data Schema */
-    .schema { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .schema-header { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--dim); font-family: monospace; }
-    .schema pre { padding: 20px; font-size: 13px; line-height: 1.7; overflow-x: auto; color: #9ca3af; }
-    .schema .key { color: var(--accent); }
-    .schema .str { color: var(--green); }
-    .schema .num { color: var(--purple); }
-    .schema .bool { color: #f59e0b; }
-
-    /* Table */
-    .benchmarks-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .benchmarks-table th { text-align: left; padding: 12px 16px; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--border); }
-    .benchmarks-table td { padding: 12px 16px; border-bottom: 1px solid #151515; }
-    .benchmarks-table tr:hover td { background: #0d0d0d; }
-    .badge { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
-    .badge-ai { color: var(--green); background: rgba(16,185,129,0.1); }
-    .badge-biz { color: var(--blue); background: rgba(59,130,246,0.1); }
-    .badge-crypto { color: #f59e0b; background: rgba(245,158,11,0.1); }
-
-    /* Footer */
-    footer { padding: 40px 0; text-align: center; }
-    footer p { color: var(--dim); font-size: 13px; }
-    footer a { color: var(--accent); }
-
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 28px; }
-      .stats { gap: 24px; }
-      .stat-val { font-size: 24px; }
-      header nav { display: none; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComparEdge open dataset: verified SaaS and AI pricing</title>
+<meta name="description" content="Free, machine-readable pricing, plans, ratings and alternatives for 494 SaaS and AI products across 44 categories. Every price carries a verification date. CC BY 4.0.">
+<link rel="canonical" href="https://comparedge-data.github.io/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ComparEdge open dataset">
+<meta property="og:title" content="ComparEdge open dataset: verified SaaS and AI pricing">
+<meta property="og:description" content="Free, machine-readable pricing, plans, ratings and alternatives for 494 SaaS and AI products across 44 categories. Every price carries a verification date. CC BY 4.0.">
+<meta property="og:url" content="https://comparedge-data.github.io/">
+<meta property="og:image" content="https://comparedge-data.github.io/og.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ComparEdge open dataset: verified SaaS and AI pricing">
+<meta name="twitter:description" content="Free, machine-readable pricing, plans, ratings and alternatives for 494 SaaS and AI products across 44 categories. Every price carries a verification date. CC BY 4.0.">
+<meta name="twitter:image" content="https://comparedge-data.github.io/og.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "ComparEdge open dataset: verified SaaS and AI pricing",
+  "description": "Verified pricing, plans, ratings and ranked alternatives for 494 SaaS and AI products across 44 categories, with a verification date on every record. Free under CC BY 4.0.",
+  "url": "https://comparedge-data.github.io/",
+  "sameAs": [
+    "https://huggingface.co/datasets/ComparEdge/saas-market-intelligence"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-07-11",
+  "keywords": [
+    "SaaS pricing",
+    "software pricing",
+    "LLM API pricing",
+    "software alternatives",
+    "SaaS ratings",
+    "pricing dataset"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "ComparEdge",
+    "url": "https://comparedge.com"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Product index",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://comparedge.com/llms-tools.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Pricing and plans",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://comparedge.com/llms-pricing.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Price changelog",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://comparedge.com/llms-changelog.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "LLM model prices",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://comparedge.com/llms-model-prices.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Open data documentation",
+      "encodingFormat": "text/html",
+      "contentUrl": "https://comparedge.com/open-data"
     }
-  </style>
+  ]
+}
+</script>
 </head>
 <body>
-
-<header>
-  <div class="container">
-    <div class="logo">ComparEdge <span class="logo-badge">DATA LAB</span></div>
-    <nav>
-      <a href="#datasets">Datasets</a>
-      <a href="#schema">Schema</a>
-      <a href="#benchmarks">Benchmarks</a>
-      <a href="https://comparedge.com/methodology">Methodology</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://comparedge-data.github.io/">
+      <span class="mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M20 18h-18"/></svg></span>
+      ComparEdge open dataset
+    </a>
+    <nav class="main">
+      <a href="https://comparedge-data.github.io/">Overview</a>
+      <a href="https://comparedge-data.github.io/categories.html">Categories</a>
+      <a href="https://comparedge-data.github.io/methodology.html">Methodology</a>
+      <a class="ext" href="https://comparedge.com">Main site</a>
     </nav>
   </div>
 </header>
+<main>
+  <div class="wrap">
+    <h1>ComparEdge open dataset: verified SaaS and AI pricing</h1>
+    <p class="lede">A free, machine-readable catalog of pricing, plans, ratings and alternatives for 494 SaaS and AI products. Every price is read from the vendor's own page and stamped with the date it was checked.</p>
 
-<section class="hero">
-  <div class="container">
-    <h1>Open <span>Software Market Data</span></h1>
-    <p>Machine-readable pricing, ratings, and feature data for hundreds of software tools. Built for engineers, analysts, and researchers.</p>
     <div class="stats">
-      <div class="stat"><div class="stat-val">331</div><div class="stat-label">Tools Tracked</div></div>
-      <div class="stat"><div class="stat-val">28</div><div class="stat-label">Categories</div></div>
-      <div class="stat"><div class="stat-val">2,266</div><div class="stat-label">Comparisons</div></div>
+      <div class="stat"><div class="num">494</div><div class="lab">Products tracked</div></div>
+      <div class="stat"><div class="num">44</div><div class="lab">Categories</div></div>
+      <div class="stat"><div class="num">484</div><div class="lab">Active records</div></div>
+      <div class="stat"><div class="num">CC BY 4.0</div><div class="lab">License</div></div>
     </div>
-  </div>
-</section>
 
-<section class="section" id="datasets">
-  <div class="container">
-    <h2>Available Datasets</h2>
-    <p class="subtitle">Each platform offers a different slice of our data, optimized for its audience.</p>
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-icon" style="background:rgba(0,229,255,0.1)">📦</div>
-        <h3>GitHub — Structured Pricing Data</h3>
-        <p>142 top tools in JSON, organized by category. Ideal for building apps, integrations, or custom comparison tools.</p>
-        <a class="cta" href="https://github.com/comparedge/awesome-saas-comparison-data">View on GitHub →</a>
-      </div>
-      <div class="card">
-        <div class="card-icon" style="background:rgba(245,158,11,0.1)">📊</div>
-        <h3>Kaggle — Full Market Analysis</h3>
-        <p>331 tools in CSV with category benchmarks. Ready for EDA, Jupyter notebooks, and market modeling.</p>
-        <a class="cta" href="https://www.kaggle.com/datasets/comparedge/saas-ai-tools-market-2026">View on Kaggle →</a>
-      </div>
-      <div class="card">
-        <div class="card-icon" style="background:rgba(139,92,246,0.1)">🤗</div>
-        <h3>Hugging Face — AI Tools Dataset</h3>
-        <p>104 AI-specific tools in JSONL. Optimized for ML pipelines, recommendation systems, and NLP tasks.</p>
-        <a class="cta" href="https://huggingface.co/datasets/ComparEdge/ai-tools-pricing-2026">View on HF →</a>
-      </div>
-    </div>
-  </div>
-</section>
+    <p>Software pricing is a moving target. Vendors change seat prices, quietly retire free plans, rename tiers, and bury the real cost behind a Contact Sales button. Most public sources go stale within weeks and never say when they were last correct. This dataset exists because checking pricing pages by hand does not scale. It keeps one structured record per product, refreshes on a rolling schedule, and records a verification date on every entry so a reader can decide whether the number is still good.</p>
 
-<section class="section" id="schema">
-  <div class="container">
-    <h2>Data Schema</h2>
-    <p class="subtitle">Every product entry follows this consistent structure across all platforms.</p>
-    <div class="schema">
-      <div class="schema-header">product_entry.json</div>
-      <pre>{
-  <span class="key">"name"</span>: <span class="str">"Cursor"</span>,
-  <span class="key">"slug"</span>: <span class="str">"cursor"</span>,
-  <span class="key">"category"</span>: <span class="str">"ai-coding"</span>,
-  <span class="key">"website"</span>: <span class="str">"https://cursor.sh"</span>,
-  <span class="key">"free_plan"</span>: <span class="bool">true</span>,
-  <span class="key">"starting_price"</span>: <span class="num">0</span>,
-  <span class="key">"plans"</span>: [
-    { <span class="key">"name"</span>: <span class="str">"Hobby"</span>, <span class="key">"price"</span>: <span class="num">0</span>, <span class="key">"period"</span>: <span class="str">"mo"</span> },
-    { <span class="key">"name"</span>: <span class="str">"Pro"</span>, <span class="key">"price"</span>: <span class="num">20</span>, <span class="key">"period"</span>: <span class="str">"mo"</span> },
-    { <span class="key">"name"</span>: <span class="str">"Business"</span>, <span class="key">"price"</span>: <span class="num">40</span>, <span class="key">"period"</span>: <span class="str">"user/mo"</span> }
-  ],
-  <span class="key">"rating"</span>: <span class="num">4.7</span>,
-  <span class="key">"features_count"</span>: <span class="num">12</span>
-}</pre>
-    </div>
-  </div>
-</section>
+    <p>Each product record carries the current plans with prices and billing periods, whether a real free plan exists, a trial flag, an aggregated rating built from independent review data, a short list of ranked alternatives, and the verification metadata. The catalog spans 44 categories, including CRM, project management, language models and crypto wallets. Around 484 of the 494 products are active. The rest are kept as discontinued records rather than deleted, so links and history do not break.</p>
 
-<section class="section" id="benchmarks">
-  <div class="container">
-    <h2>Category Benchmarks (April 2026)</h2>
-    <p class="subtitle">Aggregated market statistics across all 28 tracked categories.</p>
-    <div style="overflow-x:auto">
-      <table class="benchmarks-table">
-        <thead><tr><th>Category</th><th>Vertical</th><th>Tools</th><th>Avg Rating</th><th>Free %</th><th>Explore</th></tr></thead>
+    <h2>Cheapest language models by token price</h2>
+    <p>Language models are priced by the million tokens rather than by the seat, so the dataset tracks them separately. The table below lists the cheapest models in the current feed, in US dollars per one million input and output tokens. The figures come straight from the model price feed, last updated on 10 July 2026.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Provider</th><th>Model</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Context</th></tr></thead>
         <tbody>
-          <tr><td>Large Language Models</td><td><span class="badge badge-ai">AI</span></td><td>25</td><td>4.51</td><td>80%</td><td><a href="https://comparedge.com/best/llm">→ Live Data</a></td></tr>
-          <tr><td>Project Management</td><td><span class="badge badge-biz">Business</span></td><td>20</td><td>4.42</td><td>85%</td><td><a href="https://comparedge.com/best/project-management">→ Live Data</a></td></tr>
-          <tr><td>Cloud Hosting</td><td><span class="badge badge-biz">Business</span></td><td>21</td><td>4.35</td><td>62%</td><td><a href="https://comparedge.com/best/cloud-hosting">→ Live Data</a></td></tr>
-          <tr><td>Email Marketing</td><td><span class="badge badge-biz">Business</span></td><td>20</td><td>4.38</td><td>70%</td><td><a href="https://comparedge.com/best/email-marketing">→ Live Data</a></td></tr>
-          <tr><td>CRM Software</td><td><span class="badge badge-biz">Business</span></td><td>18</td><td>4.40</td><td>72%</td><td><a href="https://comparedge.com/best/crm">→ Live Data</a></td></tr>
-          <tr><td>AI Coding Tools</td><td><span class="badge badge-ai">AI</span></td><td>10</td><td>4.38</td><td>70%</td><td><a href="https://comparedge.com/best/ai-coding">→ Live Data</a></td></tr>
-          <tr><td>AI Image Generators</td><td><span class="badge badge-ai">AI</span></td><td>13</td><td>4.30</td><td>77%</td><td><a href="https://comparedge.com/best/ai-image">→ Live Data</a></td></tr>
-          <tr><td>Crypto Exchanges</td><td><span class="badge badge-crypto">Crypto</span></td><td>8</td><td>4.25</td><td>100%</td><td><a href="https://comparedge.com/best/crypto-exchanges">→ Live Data</a></td></tr>
-          <tr><td>Crypto Wallets</td><td><span class="badge badge-crypto">Crypto</span></td><td>11</td><td>4.18</td><td>91%</td><td><a href="https://comparedge.com/best/crypto-wallets">→ Live Data</a></td></tr>
+<tr><td class="wrap-cell">Amazon</td><td class="wrap-cell">Amazon Nova Micro</td><td class="num">$0.035</td><td class="num">$0.14</td><td class="num">128K</td></tr>
+<tr><td class="wrap-cell">Cohere</td><td class="wrap-cell">Command R7B</td><td class="num">$0.037</td><td class="num">$0.15</td><td class="num">128K</td></tr>
+<tr><td class="wrap-cell">Cerebras</td><td class="wrap-cell">Llama 3.1 8B</td><td class="num">$0.1</td><td class="num">$0.10</td><td class="num">128K</td></tr>
+<tr><td class="wrap-cell">Amazon</td><td class="wrap-cell">Amazon Nova Lite</td><td class="num">$0.06</td><td class="num">$0.24</td><td class="num">300K</td></tr>
+<tr><td class="wrap-cell">Together AI</td><td class="wrap-cell">Llama 3.1 8B Turbo</td><td class="num">$0.18</td><td class="num">$0.18</td><td class="num">128K</td></tr>
+<tr><td class="wrap-cell">Groq</td><td class="wrap-cell">GPT-OSS 120B</td><td class="num">$0.075</td><td class="num">$0.30</td><td class="num">128K</td></tr>
+<tr><td class="wrap-cell">DeepSeek</td><td class="wrap-cell">DeepSeek-V4-Flash</td><td class="num">$0.14</td><td class="num">$0.28</td><td class="num">1000K</td></tr>
+<tr><td class="wrap-cell">Groq</td><td class="wrap-cell">Llama 4 Scout</td><td class="num">$0.11</td><td class="num">$0.34</td><td class="num">1000K</td></tr>
+<tr><td class="wrap-cell">Google</td><td class="wrap-cell">Gemini 2.5 Flash-Lite</td><td class="num">$0.1</td><td class="num">$0.40</td><td class="num">1000K</td></tr>
+<tr><td class="wrap-cell">Mistral AI</td><td class="wrap-cell">Mistral Small 4</td><td class="num">$0.15</td><td class="num">$0.60</td><td class="num">128K</td></tr>
         </tbody>
+        <caption>Source: comparedge.com/llms-model-prices.json, verified 2026-07-10. Prices in USD per 1,000,000 tokens.</caption>
       </table>
     </div>
-    <p style="margin-top:20px;font-size:13px;color:var(--dim)">Showing 9 of 28 categories. <a href="https://comparedge.com/best">View all categories on ComparEdge →</a></p>
-  </div>
-</section>
+    <p>The same weights cost different amounts on different hosts, so a Llama endpoint on one provider is a separate line item from the same model on another. If you want to price a real workload against your own token mix, the <a href="https://comparedge.com/llm-calculator">LLM cost calculator</a> runs the same numbers interactively.</p>
 
-<section class="section" id="research">
-  <div class="container">
-    <h2>Research & Benchmarks</h2>
-    <p class="subtitle">In-depth data analysis for each market vertical. Every page backed by real data.</p>
-    <div class="grid-3">
-      <a href="/saas-pricing/" class="card" style="text-decoration:none;border-left:3px solid #3b82f6">
-        <div style="font-size:11px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Pricing</div>
-        <h3 style="color:#fff">SaaS Pricing Benchmarks 2026</h3>
-        <p>What 168 business tools actually cost. Median prices, free plan rates, category breakdown.</p>
-      </a>
-      <a href="/ai-tools-comparison/" class="card" style="text-decoration:none;border-left:3px solid #10b981">
-        <div style="font-size:11px;font-weight:700;color:#10b981;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">AI & ML</div>
-        <h3 style="color:#fff">AI Tools Comparison: 104 Products</h3>
-        <p>LLMs, coding assistants, image generators — pricing and ratings across 9 AI categories.</p>
-      </a>
-      <a href="/crm-software-analysis/" class="card" style="text-decoration:none;border-left:3px solid #3b82f6">
-        <div style="font-size:11px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">CRM</div>
-        <h3 style="color:#fff">CRM Software Analysis 2026</h3>
-        <p>Salesforce, HubSpot, Pipedrive and 15 more — features, pricing, ratings compared.</p>
-      </a>
-      <a href="/cloud-hosting-benchmarks/" class="card" style="text-decoration:none;border-left:3px solid #3b82f6">
-        <div style="font-size:11px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Cloud</div>
-        <h3 style="color:#fff">Cloud Hosting Benchmarks</h3>
-        <p>AWS, Vercel, Hetzner and 18 more providers. Pricing tiers and feature comparison.</p>
-      </a>
-      <a href="/crypto-market-data/" class="card" style="text-decoration:none;border-left:3px solid #f59e0b">
-        <div style="font-size:11px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Crypto</div>
-        <h3 style="color:#fff">Crypto Tools & Platforms Data</h3>
-        <p>59 crypto tools: exchanges, wallets, trading bots, DEX platforms — open market data.</p>
-      </a>
-      <a href="/developer-tools-guide/" class="card" style="text-decoration:none;border-left:3px solid #8b5cf6">
-        <div style="font-size:11px;font-weight:700;color:#8b5cf6;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">DevTools</div>
-        <h3 style="color:#fff">Developer Tools Guide 2026</h3>
-        <p>AI coding assistants + cloud platforms — what engineers actually use and pay for.</p>
-      </a>
+    <h2>Sample plan pricing</h2>
+    <p>Plan pricing for the rest of the catalog looks like this. Each figure is the lowest paid monthly plan for the product, with the free-plan flag and the date the price was last checked against the vendor page.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th class="num">Lowest paid plan</th><th>Free plan</th><th class="num">Verified</th></tr></thead>
+        <tbody>
+<tr><td class="wrap-cell">Notion</td><td class="num">$12</td><td><span class="yes">Yes</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">Linear</td><td class="num">$10</td><td><span class="yes">Yes</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">Figma</td><td class="num">$20</td><td><span class="yes">Yes</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">1Password</td><td class="num">$4.99</td><td><span class="no">No</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">HubSpot</td><td class="num">$25</td><td><span class="yes">Yes</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">Zoom</td><td class="num">$16.99</td><td><span class="yes">Yes</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">Airtable</td><td class="num">$24</td><td><span class="yes">Yes</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">Vercel</td><td class="num">$20</td><td><span class="yes">Yes</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">monday.com</td><td class="num">$10.98</td><td><span class="yes">Yes</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">Mailchimp</td><td class="num">$13</td><td><span class="yes">Yes</span></td><td class="num">2026-06-28</td></tr>
+<tr><td class="wrap-cell">GitHub Copilot</td><td class="num">$10</td><td><span class="yes">Yes</span></td><td class="num">2026-07-03</td></tr>
+        </tbody>
+        <caption>Source: comparedge.com/llms-pricing.json. Prices in USD per month, per seat where seat-based.</caption>
+      </table>
     </div>
-  </div>
-</section>
+    <p>You can open any product's full plan breakdown on the <a href="https://comparedge.com/pricing">pricing hub</a>, or browse the whole catalog at <a href="https://comparedge.com/tools">comparedge.com/tools</a>. The <a href="https://comparedge-data.github.io/categories.html">categories page</a> lists all 44 groups with their product counts.</p>
 
-<section class="section" id="methodology">
-  <div class="container">
-    <h2>Data Collection Methodology</h2>
-    <p class="subtitle">How we ensure data quality and accuracy.</p>
-    <div class="grid-3">
-      <div class="card">
-        <h3>1. Source Verification</h3>
-        <p>All pricing data is collected directly from official product websites and verified against public pricing pages. No third-party estimates or guesses.</p>
-      </div>
-      <div class="card">
-        <h3>2. Independent Ratings</h3>
-        <p>Ratings reference user sentiment from leading public review platforms, weighted by recency and review volume. Our editorial team validates outliers.</p>
-      </div>
-      <div class="card">
-        <h3>3. Continuous Updates</h3>
-        <p>The live database at <a href="https://comparedge.com">comparedge.com</a> updates daily via automated pipelines. This open dataset is refreshed monthly from the live source.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <h2>Getting the data</h2>
+    <p>The dataset ships as plain JSON feeds. <a href="https://comparedge.com/llms-tools.json">llms-tools.json</a> is the product index, <a href="https://comparedge.com/llms-pricing.json">llms-pricing.json</a> holds the full plan data, <a href="https://comparedge.com/llms-changelog.json">llms-changelog.json</a> records price changes over time, and <a href="https://comparedge.com/llms-model-prices.json">llms-model-prices.json</a> carries the per-token model rates. A snapshot also lives on Hugging Face as ComparEdge/saas-market-intelligence. The <a href="https://comparedge.com/open-data">open data page</a> documents the schema and the license in full.</p>
 
-<footer>
-  <div class="container">
-    <p style="margin-bottom:12px">
-      Powered by <a href="https://comparedge.com"><strong>ComparEdge</strong></a> Data Engine
-    </p>
-    <p>
-      <a href="https://comparedge.com">Main Site</a> · 
-      <a href="https://blog.comparedge.com">Research Blog</a> · 
-      <a href="https://github.com/comparedge/awesome-saas-comparison-data">GitHub</a> · 
-      <a href="https://www.kaggle.com/datasets/comparedge/saas-ai-tools-market-2026">Kaggle</a> · 
-      <a href="https://huggingface.co/datasets/ComparEdge/ai-tools-pricing-2026">Hugging Face</a>
-    </p>
-    <p style="margin-top:16px;font-size:11px">Data licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Last updated April 2026</p>
+    <p>If you would rather query the data from an assistant than parse JSON, three open-source Model Context Protocol servers wrap it. The <a href="https://comparedge.com/mcp">ComparEdge MCP server</a> exposes the catalog as read-only lookup tools for Claude, Cursor and other MCP clients; its source is the <a href="https://github.com/comparedge/mcp-server-comparedge">mcp-server-comparedge</a> repository. A companion <a href="https://github.com/comparedge/llm-cost-mcp">llm-cost-mcp</a> answers language-model cost questions from the same model price feed, and <a href="https://github.com/comparedge/price-watch-mcp">price-watch-mcp</a> watches for price changes and reports them. All three are free and need no API key.</p>
+
+    <div class="note">The license is CC BY 4.0. Use the data commercially, redistribute it, build on it. Just credit ComparEdge as the source. Prices are provided as verified on their stated dates and can move at any time, so treat the verification date as part of the data rather than a footnote.</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Compiled from the <a href="https://comparedge.com">ComparEdge software catalog</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+    <span>Last updated 2026-07-11</span>
   </div>
 </footer>
-
 </body>
 </html>

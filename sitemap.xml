@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://comparedge-data.github.io/</loc><lastmod>2026-04-26</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://comparedge-data.github.io/blog/</loc><lastmod>2026-04-26</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://comparedge-data.github.io/saas-pricing/</loc><lastmod>2026-04-26</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://comparedge-data.github.io/ai-tools-comparison/</loc><lastmod>2026-04-26</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://comparedge-data.github.io/crm-software-analysis/</loc><lastmod>2026-04-26</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://comparedge-data.github.io/cloud-hosting-benchmarks/</loc><lastmod>2026-04-26</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://comparedge-data.github.io/crypto-market-data/</loc><lastmod>2026-04-26</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://comparedge-data.github.io/developer-tools-guide/</loc><lastmod>2026-04-26</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://comparedge-data.github.io/methodology/</loc><lastmod>2026-04-26</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://comparedge-data.github.io/</loc><lastmod>2026-07-11</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://comparedge-data.github.io/categories.html</loc><lastmod>2026-07-11</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://comparedge-data.github.io/methodology.html</loc><lastmod>2026-07-11</lastmod><changefreq>weekly</changefreq></url>
 </urlset>
